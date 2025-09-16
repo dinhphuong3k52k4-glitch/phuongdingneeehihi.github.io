@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phượng Đingg Dayneeee 🐾</title>
+  <!-- Font chữ Quicksand -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(to bottom, #b3e5fc, #e1f5fe);
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: #81d4fa;
+      padding: 2rem;
+      border-bottom: 4px solid #4fc3f7;
+      position: relative;
+      z-index: 3;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid white;
+      margin-bottom: 1rem;
+      object-fit: cover;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.2rem;
+      color: #01579b;
+    }
+
+    .tagline {
+      font-style: italic;
+      color: #0277bd;
+    }
+
+    main {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 2rem;
+      gap: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      background: #ffffffcc;
+      padding: 1rem;
+      width: 200px;
+      min-height: 80px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      position: relative;
+      transform: rotate(calc(-10deg + 20deg * var(--rand-rotate)));
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      animation: wiggle 0.4s infinite;
+    }
+
+    @keyframes wiggle {
+      0% { transform: rotate(-3deg) scale(1.05); }
+      50% { transform: rotate(3deg) scale(1.05); }
+      100% { transform: rotate(-3deg) scale(1.05); }
+    }
+
+    footer {
+      background: #4fc3f7;
+      color: white;
+      padding: 1rem;
+      margin-top: 3rem;
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Bong bóng nước bay */
+    .bubble {
+      position: absolute;
+      bottom: -50px;
+      font-size: 1.8rem;
+      animation: rise 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scale(0.8); opacity: 0.7; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+    }
+
+    /* Cá bơi */
+    .fish {
+      position: absolute;
+      bottom: 80px;
+      font-size: 2rem;
+      animation: swim 12s linear infinite;
+    }
+
+    @keyframes swim {
+      0% { left: -10%; transform: scaleX(1); }
+      50% { left: 110%; transform: scaleX(1); }
+      51% { transform: scaleX(-1); }
+      100% { left: -10%; transform: scaleX(-1); }
+    }
+
+    /* San hô */
+    .seabed {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      background: #81d4fa;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 2rem;
+      font-size: 2rem;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- Thay "avatar.png" bằng ảnh của bạn -->
+    <img src="avatar.png" alt="Avatar" class="avatar">
+    <h1>Phượng Đingg Dayneeee ✨</h1>
+    <p class="tagline">con moè bít bay hehheh 🐱✨</p>
+  </header>
+
+  <main>
+    <div class="card">😎 hai ka tư</div>
+    <div class="card">🧅 anti hành lá</div>
+    <div class="card">🎓 sinh ziên hnue</div>
+    <div class="card">🐈‍⬛ tớ có 2 moè: choco và pie</div>
+    <div class="card">💕 ngừi iu mèo</div>
+    <div class="card">🙃 fun fact: không có fact nào về tớ mà fun cả</div>
+    <div class="card">🙈 hội ngừi hèn</div>
+    <div class="card">🎶 bài hát iêu thíc: sinh ra đã là thứ đối lập (dalab)</div>
+    <div class="card">🐾 ước mơ nuôi 100 con moè</div>
+    <div class="card">💨 người cung khí</div>
+  </main>
+
+  <div class="seabed">
+    🌿 🪸 🌱 🪸 🌿
+  </div>
+
+  <footer>
+    <p>© 2025 Phượng Đingg Dayneeee – web moè 🐾</p>
+  </footer>
+
+  <script>
+    // Random xoay card
+    document.querySelectorAll(".card").forEach(card => {
+      card.style.setProperty("--rand-rotate", Math.random());
+    });
+
+    // Card chạy đi khi click
+    document.querySelectorAll(".card").forEach(card => {
+      card.addEventListener("click", () => {
+        const randomX = Math.random() * 300 - 150;
+        const randomY = Math.random() * 300 - 150;
+        card.style.transform = `translate(${randomX}px, ${randomY}px) rotate(calc(-10deg + 20deg * var(--rand-rotate)))`;
+        setTimeout(() => {
+          card.style.transform = `rotate(calc(-10deg + 20deg * var(--rand-rotate)))`;
+        }, 1000);
+      });
+    });
+
+    // Bong bóng bay 🫧
+    function createBubble() {
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.innerText = "🫧";
+      bubble.style.left = Math.random() * 100 + "vw";
+      bubble.style.animationDuration = (4 + Math.random() * 4) + "s";
+      document.body.appendChild(bubble);
+      setTimeout(() => bubble.remove(), 7000);
+    }
+    setInterval(createBubble, 800);
+
+    // Cá bơi 🐟
+    const fishies = ["🐟","🐠","🐡"];
+    function createFish() {
+      const fish = document.createElement("div");
+      fish.className = "fish";
+      fish.innerText = fishies[Math.floor(Math.random() * fishies.length)];
+      fish.style.bottom = (50 + Math.random() * 100) + "px";
+      fish.style.animationDuration = (10 + Math.random() * 5) + "s";
+      document.body.appendChild(fish);
+      setTimeout(() => fish.remove(), 16000);
+    }
+    setInterval(createFish, 6000);
+  </script>
+</body>
+</html>
